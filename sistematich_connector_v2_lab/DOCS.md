@@ -1,11 +1,12 @@
 # Yapılandırma (LAB)
-- hostname: SisteMatich yönetiminden tahsis edilen sm- ile başlayan tek seviyeli sistematich alan adı (ör. sm-v2-test.sistematich.com; bu adresin DNS ve tünel yapılandırması önce tamamlanmalıdır).
-- tunnel_token: yalnızca bu test tüneline ait bağlantı kimlik bilgisi. Merkezi API token değildir.
-- Yerel TLS portu: 8443. Sertifika ve anahtarlar eklentinin kalıcı /data alanında saklanır; güvenli yedek alın.
+- hostname: Mevcut panel.sistematich.com veya SisteMatich yönetiminden tahsis edilen sm- önekli müşteri alt alan adı.
+- connection_mode: local_only (varsayılan): mevcut Cloudflare uygulaması çalışmaya devam eder; yalnızca yerel HTTPS hizmeti çalışır. integrated_tunnel: bağımsız müşteri tüneli için geliştirme modudur.
+- tunnel_token: local_only modunda boş bırakılır; yalnızca integrated_tunnel modunda o tünelin özel bağlantı kimliği girilir. Merkezi API token değildir.
+- Yerel TCP bağlantı noktası: 8443. Sertifika ve anahtarlar eklentinin kalıcı /data alanında saklanır.
 
-## İlk kurulum
-Bu paket tünel veya DNS kaydı oluşturmaz. İlk aşamada merkezi yöneticinin özel test tünelini hazırlaması gerekir. HTTP-01 isteği tünel üzerinden 127.0.0.1:8080'e gider; bu port hosta açılmaz. Normal uzak erişim ilk aşamada kapalı kalabilir. Sertifika doğrulandıktan sonra yetkili yönetici HTTPS origin yönlendirmesini etkinleştirir. TLS doğrulaması devre dışı bırakılmamalıdır.
+## Mevcut panel adresi ile pilot test
+Mevcut Cloudflare uygulamasını durdurmayın. Merkezi yöneticinin yalnızca ACME HTTP-01 yolu için mevcut tünelin en üstüne eklediği kural, bu uygulamanın dahili DNS adı ve 8080 portuna yönelmelidir. Normal panel kuralı değişmez. 8080 hosta yayınlanmaz ve normal HTTP isteklerine 404 döner. Cloudflare API kimlik bilgileri bu uygulamaya verilmez.
 
-Mevcut SisteMatich / Nginx kurulumunu durdurmayın. Test bitene kadar otomatik başlatmayı kapalı tutun. İnternet kesilirse mevcut geçerli sertifikayla yerel hizmeti korumak hedeflenir; henüz fiziksel test beklenmektedir.
+Geçerli sertifika alındıktan sonra yerel TLS, mobil/websocket ve internet kesintisi testleri yapılmalıdır. Müşteriye dağıtılmamalıdır. Entegre tünel moduna geçiş ancak kontrollü test ve geri dönüş planından sonra gerçekleştirilmelidir.
 
-Bu pilot paket Caddy (Apache-2.0) ve cloudflared (Apache-2.0) bileşenlerini çalıştırır. Bu bileşenlerin kaynakları ve lisansları: https://github.com/caddyserver/caddy ve https://github.com/cloudflare/cloudflared .
+Bu pilot paket Caddy (Apache-2.0) ve cloudflared (Apache-2.0) bileşenlerini çalıştırır. Kaynak ve lisanslar: https://github.com/caddyserver/caddy ve https://github.com/cloudflare/cloudflared .

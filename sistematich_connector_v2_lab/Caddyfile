@@ -12,9 +12,9 @@
     }
 }
 
-# HTTP is private to the container: ACME HTTP-01 or generic 404; never HA data.
+# HTTP is private to the add-on network (not published on host): ACME HTTP-01 or generic 404; never HA data.
 http://{$SM_HOSTNAME}:8080 {
-    bind 127.0.0.1
+    bind 0.0.0.0
     respond 404
 }
 
