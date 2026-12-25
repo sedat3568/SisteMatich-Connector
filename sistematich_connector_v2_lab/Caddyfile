@@ -1,0 +1,32 @@
+{
+    admin off
+    auto_https disable_redirects
+    http_port 8080
+    https_port 8443
+    email info@sistematich.com
+    servers {
+        trusted_proxies static 127.0.0.1/32 ::1/128
+        client_ip_headers CF-Connecting-IP
+        trusted_proxies_strict
+        protocols h1 h2
+    }
+}
+
+# HTTP is private to the container: ACME HTTP-01 or generic 404; never HA data.
+http://{$SM_HOSTNAME}:8080 {
+    bind 127.0.0.1
+    respond 404
+}
+
+https://{$SM_HOSTNAME}:8443 {
+    tls {
+        issuer acme {
+            dir https://acme-v02.api.letsencrypt.org/directory
+            disable_tlsalpn_challenge
+            alt_http_port 8080
+        }
+    }
+    reverse_proxy http://homeassistant:8123 {
+        header_up X-Forwarded-For {client_ip}
+    }
+}

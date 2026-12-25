@@ -1,0 +1,10 @@
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+options.json
+*.token
+/data/
+__pycache__/
